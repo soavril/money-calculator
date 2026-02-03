@@ -1,0 +1,1214 @@
+/* ============================================
+   퇴직금 예상 계산기 - Stylesheet
+   ============================================ */
+
+/* ----- CSS Variables ----- */
+:root {
+    /* Colors - Primary */
+    --color-primary: #1a365d;
+    --color-primary-light: #2c5282;
+    --color-primary-dark: #1a202c;
+
+    /* Colors - Background */
+    --color-bg-main: #f7fafc;
+    --color-bg-card: #ffffff;
+    --color-bg-result: #e6fffa;
+    --color-bg-warning: #fefce8;
+    --color-bg-input: #ffffff;
+
+    /* Colors - Text */
+    --color-text-primary: #1a202c;
+    --color-text-secondary: #4a5568;
+    --color-text-muted: #718096;
+    --color-text-hint: #a0aec0;
+
+    /* Colors - UI */
+    --color-border: #e2e8f0;
+    --color-border-focus: #1a365d;
+    --color-error: #c53030;
+    --color-success: #276749;
+
+    /* Typography */
+    --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 2rem;
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-2xl: 3rem;
+
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+
+    /* Layout */
+    --max-width: 480px;
+}
+
+/* ----- Reset & Base ----- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-main);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ----- Layout ----- */
+.container {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--spacing-md);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main {
+    flex: 1;
+}
+
+/* ----- Header ----- */
+.header {
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+}
+
+.header__title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.header__subtitle {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+}
+
+/* Home page header */
+.header--home {
+    padding: var(--spacing-2xl) 0;
+}
+
+.header--home .header__title {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--spacing-md);
+}
+
+.header--home .header__subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-primary);
+    font-weight: 400;
+}
+
+/* ----- Card ----- */
+.card {
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.card__title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.card--result {
+    background-color: var(--color-bg-card);
+}
+
+.card--warning {
+    background-color: var(--color-bg-warning);
+}
+
+/* ----- Form Elements ----- */
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+    display: block;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.required {
+    color: var(--color-error);
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.form-input {
+    width: 100%;
+    padding: var(--spacing-md);
+    font-size: var(--font-size-base);
+    font-family: inherit;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-input);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.1);
+}
+
+.form-input::placeholder {
+    color: var(--color-text-hint);
+}
+
+.form-input--currency {
+    padding-right: calc(var(--spacing-md) + 1.5rem);
+    text-align: right;
+}
+
+.input-suffix {
+    position: absolute;
+    right: var(--spacing-md);
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    pointer-events: none;
+}
+
+.form-hint {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-top: var(--spacing-xs);
+}
+
+.form-error {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: var(--color-error);
+    margin-top: var(--spacing-xs);
+    min-height: 1.2em;
+}
+
+.form-input.error {
+    border-color: var(--color-error);
+}
+
+/* Date input group (yyyy mm dd) */
+.date-input-group {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+.date-field {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.date-field:first-child {
+    flex: 1.5;
+}
+
+.date-field:not(:first-child) {
+    flex: 1;
+}
+
+.form-input--date {
+    text-align: center;
+    padding: var(--spacing-md) var(--spacing-sm);
+}
+
+.date-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+}
+
+/* ----- Buttons ----- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    font-family: inherit;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.btn--primary:hover:not(:disabled) {
+    background-color: var(--color-primary-light);
+}
+
+.btn--secondary {
+    background-color: var(--color-bg-main);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+}
+
+.btn--secondary:hover:not(:disabled) {
+    background-color: var(--color-border);
+}
+
+.btn--outline {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+}
+
+.btn--outline:hover:not(:disabled) {
+    background-color: rgba(26, 54, 93, 0.05);
+}
+
+.btn--text {
+    background-color: transparent;
+    color: var(--color-primary);
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.btn--text:hover:not(:disabled) {
+    background-color: rgba(26, 54, 93, 0.05);
+}
+
+.btn--full {
+    width: 100%;
+}
+
+/* ----- Warning Section ----- */
+.warning-content {
+    text-align: center;
+    padding: var(--spacing-md);
+}
+
+.warning-icon {
+    font-size: var(--font-size-3xl);
+    display: block;
+    margin-bottom: var(--spacing-md);
+}
+
+.warning-title {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.warning-text {
+    font-size: var(--font-size-base);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.warning-description {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.warning-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+@media (min-width: 400px) {
+    .warning-actions {
+        flex-direction: row;
+        justify-content: center;
+    }
+}
+
+/* ----- Result Section ----- */
+.result-title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.result-box {
+    background-color: var(--color-bg-result);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.result-range {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1.3;
+}
+
+.result-notice {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.notice-text {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.notice-icon {
+    margin-right: var(--spacing-xs);
+}
+
+.notice-disclaimer {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+/* ----- After-Tax Result ----- */
+.result-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+    font-weight: 500;
+}
+
+.result-box--after-tax {
+    background: linear-gradient(135deg, #e6fffa 0%, #c6f6d5 100%);
+    border: 2px solid #38a169;
+}
+
+.result-range--highlight {
+    color: #276749;
+}
+
+.result-tax-info {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-top: var(--spacing-md);
+}
+
+.tax-rate {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+}
+
+.service-years-info {
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--color-bg-main);
+    border-radius: var(--radius-md);
+}
+
+/* ----- Tax Explanation ----- */
+.tax-explanation-toggle {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.tax-explanation {
+    background-color: var(--color-bg-main);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--font-size-sm);
+}
+
+.tax-explanation h4 {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.tax-explanation ol {
+    padding-left: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+}
+
+.tax-explanation li {
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-secondary);
+}
+
+.tax-explanation li strong {
+    color: var(--color-text-primary);
+}
+
+.tax-source {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    text-align: right;
+}
+
+/* Detail Table */
+.detail-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--spacing-lg);
+    font-size: var(--font-size-sm);
+}
+
+.detail-table td {
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.detail-table .row-highlight {
+    background-color: rgba(26, 54, 93, 0.05);
+}
+
+.detail-table .row-highlight td {
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.detail-table .row-final {
+    background-color: var(--color-bg-result);
+}
+
+.detail-table .row-final td {
+    font-weight: 700;
+    font-size: var(--font-size-base);
+    color: var(--color-primary);
+    padding: var(--spacing-md) var(--spacing-sm);
+}
+
+.tax-rate-info {
+    background-color: #fff;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.tax-rate-info h5 {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text-primary);
+}
+
+.tax-rate-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    columns: 2;
+    column-gap: var(--spacing-md);
+}
+
+.tax-rate-list li {
+    margin-bottom: var(--spacing-xs);
+    padding-left: var(--spacing-sm);
+    border-left: 2px solid var(--color-border);
+}
+
+@media (max-width: 400px) {
+    .tax-rate-list {
+        columns: 1;
+    }
+}
+
+/* Scenario Comparison Table */
+.scenario-comparison {
+    overflow-x: auto;
+    margin-bottom: var(--spacing-md);
+}
+
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+}
+
+.comparison-table th,
+.comparison-table td {
+    padding: var(--spacing-sm);
+    border-bottom: 1px solid var(--color-border);
+    vertical-align: middle;
+}
+
+.comparison-table th {
+    background-color: var(--color-primary);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+}
+
+.comparison-table th.text-right {
+    text-align: right;
+}
+
+.comparison-table .th-hint {
+    font-size: var(--font-size-xs);
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+.comparison-table .rate-hint {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+}
+
+.comparison-table .row-highlight {
+    background-color: rgba(26, 54, 93, 0.05);
+}
+
+.comparison-table .row-final {
+    background-color: var(--color-bg-result);
+    font-weight: 700;
+}
+
+.comparison-table .row-final td {
+    padding: var(--spacing-md) var(--spacing-sm);
+    color: var(--color-primary);
+}
+
+.scenario-note {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    padding: var(--spacing-sm);
+    background-color: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    margin-bottom: var(--spacing-md);
+}
+
+/* ----- Additional Input ----- */
+.additional-input-toggle {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.toggle-hint {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.additional-form {
+    background-color: var(--color-bg-main);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-lg);
+}
+
+.additional-form__title {
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ----- Contact Info ----- */
+.contact-info {
+    text-align: center;
+    padding: var(--spacing-lg);
+    background-color: var(--color-bg-main);
+    border-radius: var(--radius-md);
+    margin-top: var(--spacing-lg);
+}
+
+.contact-info p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.contact-info p:last-child {
+    margin-bottom: 0;
+}
+
+/* ----- Footer ----- */
+.footer {
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+    margin-top: var(--spacing-lg);
+}
+
+.footer__disclaimer {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.8;
+}
+
+.footer__links {
+    margin-bottom: var(--spacing-md);
+}
+
+.footer__links a {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    text-decoration: none;
+}
+
+.footer__links a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.footer__divider {
+    margin: 0 var(--spacing-sm);
+    color: var(--color-text-hint);
+}
+
+.footer__copyright {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-hint);
+}
+
+/* ----- Policy Pages ----- */
+.policy-content {
+    line-height: 1.8;
+}
+
+.policy-content h2 {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-sm);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.policy-content h2:first-of-type {
+    margin-top: 0;
+}
+
+.policy-content p {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.policy-content ul {
+    padding-left: var(--spacing-lg);
+    margin-bottom: var(--spacing-md);
+}
+
+.policy-content li {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.policy-date {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--spacing-lg);
+}
+
+.tax-advice-note {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    text-align: center;
+    margin-top: var(--spacing-sm);
+}
+
+/* ----- Hidden ----- */
+[hidden] {
+    display: none !important;
+}
+
+/* ----- Animation ----- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn var(--transition-normal) ease-out;
+}
+
+/* ----- Responsive ----- */
+@media (max-width: 480px) {
+    :root {
+        --font-size-2xl: 1.375rem;
+        --font-size-3xl: 1.75rem;
+    }
+
+    .header {
+        padding: var(--spacing-lg) 0;
+    }
+
+    .card {
+        padding: var(--spacing-md);
+    }
+
+    .result-box {
+        padding: var(--spacing-lg);
+    }
+}
+
+/* ----- Print ----- */
+@media print {
+    .btn,
+    .additional-input-toggle,
+    .additional-form,
+    .footer {
+        display: none;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid var(--color-border);
+    }
+}
+
+/* ============================================
+   홈페이지 - 계산기 선택 카드
+   ============================================ */
+
+.calculator-select {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.calc-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-card);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-xl);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+    color: inherit;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.calc-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+    text-decoration: none;
+}
+
+.calc-card__header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.calc-card__icon {
+    font-size: var(--font-size-2xl);
+}
+
+.calc-card__title {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin: 0;
+}
+
+.calc-card__desc {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin: 0 0 var(--spacing-lg) 0;
+    line-height: 1.6;
+}
+
+.calc-card__desc strong {
+    color: var(--color-text-primary);
+    font-weight: 600;
+}
+
+.calc-card__btn {
+    display: inline-block;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background-color: var(--color-primary);
+    color: #fff;
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    text-align: center;
+    transition: background-color var(--transition-fast);
+}
+
+.calc-card:hover .calc-card__btn {
+    background-color: var(--color-primary-light);
+}
+
+/* ============================================
+   네비게이션 - 뒤로가기 링크
+   ============================================ */
+
+.header__nav {
+    margin-bottom: var(--spacing-md);
+}
+
+.back-link {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.back-link:hover {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* ============================================
+   카드 설명 텍스트
+   ============================================ */
+
+.card__desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-top: calc(var(--spacing-sm) * -1);
+    margin-bottom: var(--spacing-lg);
+}
+
+/* ============================================
+   인라인 안내 문구
+   ============================================ */
+
+.inline-notice {
+    background-color: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    font-size: var(--font-size-sm);
+    color: #0369a1;
+    margin-bottom: var(--spacing-lg);
+    text-align: center;
+}
+
+.inline-notice--result {
+    background-color: #fefce8;
+    border-color: #fde047;
+    color: #854d0e;
+}
+
+/* ============================================
+   라디오 버튼 그룹
+   ============================================ */
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.radio-group--inline {
+    flex-direction: row;
+    gap: var(--spacing-lg);
+}
+
+.radio-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background-color: var(--color-bg-main);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.radio-label:hover {
+    border-color: var(--color-primary-light);
+}
+
+.radio-label input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary);
+}
+
+.radio-label input[type="radio"]:checked + .radio-text {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.radio-text {
+    font-size: var(--font-size-base);
+    color: var(--color-text-primary);
+}
+
+.radio-hint {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    width: 100%;
+    margin-left: 26px;
+}
+
+.radio-label--inline {
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: transparent;
+    border: none;
+}
+
+.radio-label--inline .radio-hint {
+    display: none;
+}
+
+/* ============================================
+   조건부 입력 필드
+   ============================================ */
+
+.conditional-input {
+    margin-top: var(--spacing-sm);
+}
+
+/* ============================================
+   숫자 입력 (+/- 버튼)
+   ============================================ */
+
+.number-input {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.number-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg-card);
+    font-size: var(--font-size-xl);
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.number-btn:hover {
+    background-color: var(--color-bg-main);
+}
+
+.number-btn:active {
+    background-color: var(--color-border);
+}
+
+.form-input--number {
+    width: 60px;
+    text-align: center;
+    -moz-appearance: textfield;
+}
+
+.form-input--number::-webkit-outer-spin-button,
+.form-input--number::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.number-suffix {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+}
+
+/* ============================================
+   종합소득세 결과 - 환급/납부 박스
+   ============================================ */
+
+.result-box--refund {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+    border: 2px solid #10b981;
+}
+
+.result-range--refund {
+    color: #047857;
+}
+
+.result-box--payment {
+    background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%);
+    border: 2px solid #ef4444;
+}
+
+.result-range--payment {
+    color: #b91c1c;
+}
+
+.result-box--mixed {
+    background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
+    border: 2px solid #eab308;
+}
+
+.result-status {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-top: var(--spacing-sm);
+}
+
+/* ============================================
+   계산 근거 테이블
+   ============================================ */
+
+.calculation-summary {
+    background-color: var(--color-bg-main);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    margin: var(--spacing-lg) 0;
+}
+
+.summary-title {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-md);
+}
+
+.summary-table {
+    width: 100%;
+    font-size: var(--font-size-sm);
+    border-collapse: collapse;
+}
+
+.summary-table td {
+    padding: var(--spacing-sm) 0;
+    color: var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.summary-table tr:last-child td {
+    border-bottom: none;
+}
+
+.summary-table .text-right {
+    text-align: right;
+    font-family: 'Pretendard', monospace;
+}
+
+.summary-row--highlight td {
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+/* ============================================
+   범위 설명
+   ============================================ */
+
+.range-explanation {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.explanation-content {
+    background-color: var(--color-bg-main);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-md);
+    text-align: left;
+}
+
+.explanation-content p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.explanation-content ul {
+    margin: 0;
+    padding-left: var(--spacing-lg);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.explanation-content li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.explanation-content li strong {
+    color: var(--color-text-primary);
+}
+
+.expense-note {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin-top: var(--spacing-md);
+    margin-bottom: 0;
+}
