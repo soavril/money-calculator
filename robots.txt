@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toejikgeum.vercel.app/sitemap.xml
+Sitemap: https://www.checkmoneybefore.com/sitemap.xml
