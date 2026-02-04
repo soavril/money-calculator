@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>주휴수당 계산기 - 내 시급, 제대로 받고 있나요? (2026 최저시급 반영)</title>
+    <meta name="description" content="주 근무시간과 시급만 입력하면 내 주휴수당을 바로 확인할 수 있어요. 2026년 최저시급 10,320원 기준. 알바생, N잡러를 위한 무료 계산기.">
+    <meta name="keywords" content="주휴수당 계산기, 주휴수당 계산, 알바 주휴수당, 주휴수당 시급, 2026 최저시급 주휴수당, 파트타임 주휴수당">
+    <meta name="robots" content="index, follow">
+
+    <meta property="og:title" content="주휴수당 계산기 - 내 시급, 제대로 받고 있나요?">
+    <meta property="og:description" content="몰라서 못 받는 주휴수당, 미리 확인하세요. 2026년 최저시급 기준 무료 계산기.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ko_KR">
+    <link rel="canonical" href="https://www.checkmoneybefore.com/weekly-allowance.html">
+    <meta name="naver-site-verification" content="fc2b14005d8aa4ba4b22757cb5c51a86c9b42a0d" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5547434174125750"
+         crossorigin="anonymous"></script>
+
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "주휴수당 계산기",
+        "description": "주 근무시간과 시급으로 주휴수당을 계산하는 무료 계산기",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "KRW"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <nav class="header__nav">
+                <a href="index.html" class="back-link">← 전체 계산기</a>
+            </nav>
+            <h1 class="header__title">주휴수당 계산기</h1>
+            <p class="header__subtitle">내 시급, 제대로 받고 있나요?</p>
+        </header>
+
+        <main class="main">
+            <!-- 계산기 폼 -->
+            <section id="calculator-form" class="card">
+                <h2 class="card__title">기본 정보 입력</h2>
+
+                <div class="inline-notice">
+                    몰라서 못 받으면 손해, 알고 챙기세요
+                </div>
+
+                <form id="weekly-allowance-form" novalidate>
+                    <!-- 시급 입력 -->
+                    <div class="form-group">
+                        <label class="form-label">시급 <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="wageType" value="minimum" checked>
+                                <span class="radio-text" id="min-wage-label">2026년 최저시급 10,320원</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="wageType" value="probation">
+                                <span class="radio-text">수습 (최저시급의 90%)</span>
+                                <span class="radio-hint">1년 이상 근로계약 체결 시, 최초 3개월간 적용</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="wageType" value="custom">
+                                <span class="radio-text">직접 입력</span>
+                            </label>
+                        </div>
+                        <div class="input-wrapper" style="margin-top: 0.5rem;">
+                            <input type="text" id="hourly-wage" name="hourlyWage"
+                                   class="form-input form-input--currency" inputmode="numeric"
+                                   placeholder="예: 10,320" disabled>
+                            <span class="input-suffix">원</span>
+                        </div>
+                        <span class="form-error" id="hourly-wage-error"></span>
+                    </div>
+
+                    <!-- 근무 패턴 -->
+                    <div class="form-group">
+                        <label class="form-label">주 근무 패턴 <span class="required">*</span></label>
+                        <div class="work-pattern-input">
+                            <div class="pattern-field">
+                                <div class="number-input">
+                                    <button type="button" class="number-btn" data-action="decrease" data-target="work-days">-</button>
+                                    <input type="number" id="work-days" name="workDays"
+                                           class="form-input form-input--number" value="5" min="1" max="7" step="1">
+                                    <button type="button" class="number-btn" data-action="increase" data-target="work-days">+</button>
+                                    <span class="number-suffix">일</span>
+                                </div>
+                                <span class="form-error" id="work-days-error"></span>
+                            </div>
+                            <span class="pattern-separator">×</span>
+                            <div class="pattern-field">
+                                <div class="number-input">
+                                    <button type="button" class="number-btn" data-action="decrease" data-target="work-hours">-</button>
+                                    <input type="number" id="work-hours" name="workHours"
+                                           class="form-input form-input--number" value="8" min="0.5" max="24" step="0.5">
+                                    <button type="button" class="number-btn" data-action="increase" data-target="work-hours">+</button>
+                                    <span class="number-suffix">시간</span>
+                                </div>
+                                <span class="form-error" id="work-hours-error"></span>
+                            </div>
+                        </div>
+                        <div class="weekly-hours-summary">
+                            <span class="summary-label">주 총 근무시간:</span>
+                            <span class="summary-value"><span id="weekly-hours-display">40.0</span>시간</span>
+                            <span id="eligibility-badge" class="eligibility-badge"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full">
+                        내 주휴수당 확인하기
+                    </button>
+                </form>
+            </section>
+
+            <!-- 미지급 대상 안내 -->
+            <section id="ineligible-section" class="card card--warning" hidden>
+                <div class="warning-content">
+                    <h2 class="warning-title">아쉽지만...</h2>
+                    <p class="warning-text">
+                        현재 주 <strong><span id="current-hours"></span>시간</strong> 근무로는<br>
+                        주휴수당 지급 대상이 아니에요.
+                    </p>
+                    <p class="warning-description">
+                        근로기준법상 <strong>주 15시간 이상</strong> 근무해야 주휴수당을 받을 수 있습니다.<br>
+                        <span id="hours-needed"></span>시간만 더 일하면 주휴수당 대상이 됩니다!
+                    </p>
+                    <div class="warning-actions">
+                        <button type="button" class="btn btn--secondary" id="ineligible-reset-btn">
+                            다시 계산하기
+                        </button>
+                        <a href="https://www.moel.go.kr/policy/policyinfo/loborlaw/list.do" target="_blank" rel="noopener noreferrer"
+                           class="btn btn--outline">근로기준법 알아보기</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 결과 섹션 -->
+            <section id="result-section" class="card card--result" hidden>
+                <h2 class="result-title">나의 주휴수당</h2>
+
+                <div class="result-box result-box--allowance">
+                    <div class="result-item">
+                        <p class="result-label">매주</p>
+                        <p class="result-amount"><span id="result-weekly"></span>원</p>
+                    </div>
+                    <div class="result-divider"></div>
+                    <div class="result-item result-item--highlight">
+                        <p class="result-label">매달 (약)</p>
+                        <p class="result-amount result-amount--large"><span id="result-monthly"></span>원</p>
+                    </div>
+                </div>
+
+                <p class="result-message">
+                    매달 <strong><span id="result-monthly-repeat"></span>원</strong>,<br>
+                    안 받으면 그냥 손해예요
+                </p>
+
+                <!-- 계산 근거 -->
+                <div class="calculation-summary">
+                    <h3 class="summary-title">계산 근거</h3>
+                    <table class="summary-table">
+                        <tr>
+                            <td>주 근무시간</td>
+                            <td class="text-right"><span id="calc-weekly-hours"></span>시간</td>
+                        </tr>
+                        <tr>
+                            <td>주휴 유급시간</td>
+                            <td class="text-right"><span id="calc-paid-hours"></span>시간</td>
+                        </tr>
+                        <tr>
+                            <td>적용 시급</td>
+                            <td class="text-right"><span id="calc-hourly-wage"></span>원</td>
+                        </tr>
+                    </table>
+                    <p class="formula-text">
+                        <span id="calc-formula"></span>
+                    </p>
+                </div>
+
+                <!-- 계산법 설명 토글 -->
+                <div class="explanation-toggle">
+                    <button type="button" class="btn btn--text" id="toggle-calculation">
+                        주휴수당 계산법 보기
+                    </button>
+                </div>
+                <div id="calculation-content" class="explanation-box" hidden>
+                    <h4>주휴수당이란?</h4>
+                    <p>
+                        한 주 동안 정해진 근무일을 <strong>개근</strong>한 근로자에게 지급하는
+                        <strong>유급 휴일 1일분</strong>의 임금입니다.
+                    </p>
+
+                    <h4>지급 조건</h4>
+                    <ul>
+                        <li>주 <strong>15시간 이상</strong> 근무</li>
+                        <li>소정 근로일 <strong>개근</strong></li>
+                    </ul>
+                    <p class="notice-small">4인 이하 사업장, 알바, 인턴 모두 해당됩니다.</p>
+
+                    <h4>계산 공식</h4>
+                    <div class="formula-box">
+                        주휴수당 = (주 근무시간 ÷ 40) × 8 × 시급
+                    </div>
+                    <p class="notice-small">
+                        주 40시간 이상 근무 시 최대 8시간분이 적용됩니다.
+                    </p>
+
+                    <p class="law-reference">
+                        근거: 근로기준법 제55조(휴일), 제18조 3항
+                    </p>
+                </div>
+
+                <!-- 시급 분석 토글 -->
+                <div class="explanation-toggle">
+                    <button type="button" class="btn btn--text" id="toggle-wage-analysis">
+                        내 시급에 주휴수당 포함됐나요? 확인하기
+                    </button>
+                </div>
+                <div id="wage-analysis-content" class="explanation-box" hidden>
+                    <h4>시급에 주휴수당 포함 여부 분석</h4>
+
+                    <div class="analysis-scenario">
+                        <h5>만약 시급에 주휴수당이 <u>포함 안 됐다면</u></h5>
+                        <table class="analysis-table">
+                            <tr>
+                                <td>입력한 시급</td>
+                                <td class="text-right"><span id="wage-without-allowance"></span>원</td>
+                            </tr>
+                            <tr>
+                                <td>주휴 포함 환산 시급</td>
+                                <td class="text-right"><span id="wage-with-allowance-calc"></span>원</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="analysis-scenario">
+                        <h5>만약 시급에 주휴수당이 <u>이미 포함됐다면</u></h5>
+                        <table class="analysis-table">
+                            <tr>
+                                <td>표기된 시급</td>
+                                <td class="text-right"><span id="wage-displayed"></span>원</td>
+                            </tr>
+                            <tr>
+                                <td>실제 시급 (주휴 제외)</td>
+                                <td class="text-right"><span id="wage-actual"></span>원</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <p id="min-wage-status" class="status-text"></p>
+
+                    <div class="tip-box">
+                        <strong>Tip.</strong> 급여명세서나 근로계약서에 "주휴수당 포함"이라고
+                        명시되어 있는지 확인하세요.
+                    </div>
+                </div>
+
+                <div class="result-notice">
+                    <p class="notice-disclaimer">
+                        이 결과는 참고용 예상치이며, 법적 효력이 없습니다.<br>
+                        실제 지급액은 근로계약 및 급여 지급 방식에 따라 다를 수 있습니다.
+                    </p>
+                </div>
+
+                <button type="button" class="btn btn--secondary btn--full" id="reset-btn">
+                    다시 계산하기
+                </button>
+
+                <div class="contact-info">
+                    <p>주휴수당 관련 문의: 고용노동부 <a href="tel:1350">1350</a></p>
+                </div>
+
+                <!-- 다른 계산기 연결 -->
+                <div class="related-calculators">
+                    <p class="related-title">다른 계산기도 확인해보세요</p>
+                    <div class="related-links">
+                        <a href="retirement.html" class="related-link">
+                            <span class="related-icon">💼</span>
+                            <span class="related-text">퇴직금 계산기</span>
+                        </a>
+                        <a href="income-tax.html" class="related-link">
+                            <span class="related-icon">📊</span>
+                            <span class="related-text">종합소득세 계산기</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p class="footer__disclaimer">
+                본 계산기는 참고용이며, 법적 효력이 없습니다.<br>
+                정확한 금액은 근로계약서 또는 고용노동부에 문의하세요.
+            </p>
+            <div class="footer__links">
+                <a href="privacy.html">개인정보처리방침</a>
+                <span class="footer__divider">|</span>
+                <a href="terms.html">이용약관</a>
+            </div>
+            <p class="footer__copyright">© 2025</p>
+        </footer>
+    </div>
+
+    <script src="js/formatter.js"></script>
+    <script src="js/weekly-allowance-calculator.js"></script>
+    <script src="js/weekly-allowance-ui.js"></script>
+
+    <script>
+        // 미지급 대상 리셋 버튼
+        document.getElementById('ineligible-reset-btn')?.addEventListener('click', function() {
+            document.getElementById('ineligible-section').hidden = true;
+            document.getElementById('calculator-form').hidden = false;
+            document.getElementById('calculator-form').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // 결과 월급 반복 표시
+        const resultMonthly = document.getElementById('result-monthly');
+        const resultMonthlyRepeat = document.getElementById('result-monthly-repeat');
+        if (resultMonthly && resultMonthlyRepeat) {
+            const observer = new MutationObserver(() => {
+                resultMonthlyRepeat.textContent = resultMonthly.textContent;
+            });
+            observer.observe(resultMonthly, { childList: true, characterData: true, subtree: true });
+        }
+    </script>
+</body>
+</html>
